@@ -1,0 +1,13 @@
+print("\n====== SVM Kernel Comparison ======")
+print(f"Linear SVM Accuracy: {acc_linear:.4f}")
+print(f"Polynomial SVM Accuracy: {acc_poly:.4f}")
+print(f"RBF SVM Accuracy: {acc_rbf:.4f}")
+
+best_svm_model = max(
+    [(grid_linear.best_estimator_, acc_linear, 'Linear'),
+     (grid_poly.best_estimator_, acc_poly, 'Polynomial'),
+     (grid_rbf.best_estimator_, acc_rbf, 'RBF')],
+    key=lambda x: x[1]
+)
+
+print(f"\n🏆 Best SVM Kernel: {best_svm_model[2]} with Accuracy: {best_svm_model[1]:.4f}")
